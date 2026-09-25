@@ -1,9 +1,29 @@
-use_default_settings: true
+# SearXNG CI 专用镜像配置
+#
+# 关键点（2026-09-25 修复）：
+# 1. use_default_settings.engines.keep_only —— 只保留下列可靠搜索引擎，
+#    彻底移除 searxng 默认启用的杂项引擎（annuaire-entreprises、verif 等）。
+#    此前查询“斗破苍穹 漫画”返回的全是法国企业名录数据，就是因为主流
+#    引擎对数据中心 IP 失效后，只剩这些无关引擎在返回结果。
+# 2. 新增 baidu —— 中文漫画搜索相关性最高的引擎，且对 bot 相对宽容。
+# 3. default_lang 设为 zh-CN —— 提升无 language 参数请求的中文相关性。
+
+use_default_settings:
+  engines:
+    keep_only:
+      - google
+      - bing
+      - duckduckgo
+      - brave
+      - qwant
+      - startpage
+      - mojeek
+      - baidu
 
 search:
   safe_search: 0
   autocomplete: ""
-  default_lang: ""
+  default_lang: "zh-CN"
   formats:
     - html
     - json
@@ -46,4 +66,8 @@ engines:
   - name: mojeek
     engine: mojeek
     shortcut: mj
+    disabled: false
+  - name: baidu
+    engine: baidu
+    shortcut: bd
     disabled: false
