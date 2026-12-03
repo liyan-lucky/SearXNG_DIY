@@ -1,7 +1,6 @@
 """Verify the running image against public publisher work-title searches."""
 import json
 import time
-from urllib.error import URLError
 from urllib.parse import urlencode, urlparse
 from urllib.request import urlopen
 
@@ -24,7 +23,7 @@ def main():
         try:
             config = get("/config")
             break
-        except (URLError, TimeoutError):
+        except (OSError, ValueError):
             time.sleep(2)
     else:
         raise SystemExit("SearXNG did not start")
