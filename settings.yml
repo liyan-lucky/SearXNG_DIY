@@ -71,3 +71,15 @@ engines:
     engine: baidu
     shortcut: bd
     disabled: false
+  - name: dongman comics
+    engine: comic_sites
+    site: dongman
+    shortcut: dongcomic
+    timeout: 5.0
+    weight: 1.5
+  - name: tencent comics
+    engine: comic_sites
+    site: tencent
+    shortcut: qqcomic
+    timeout: 5.0
+    weight: 1.5

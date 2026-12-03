@@ -6,8 +6,14 @@ on:
     paths:
       - Dockerfile
       - settings.yml
+      - engines/**
+      - tests/**
       - .github/workflows/publish.yml
   workflow_dispatch:
+
+concurrency:
+  group: publish-searxng-image
+  cancel-in-progress: false
 
 env:
   REGISTRY: ghcr.io
@@ -41,16 +47,28 @@ jobs:
             type=raw,value=latest
             type=sha,prefix=
 
-      - name: 构建并推送镜像
+      - name: 构建待验证镜像
         uses: docker/build-push-action@v5
         with:
           context: .
-          push: true
+          load: true
+          push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
-      - name: 验证镜像可用
+      - name: 实测 JSON 搜索与漫画结果
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
-          IMAGE="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest"
-          echo "镜像地址: $IMAGE"
-          echo "镜像已推送到 GHCR，可在下游 workflow 中引用。"
+          image=$(head -n1 <<< "$IMAGE_TAGS")
+          docker run -d --name searxng-search-test -p 127.0.0.1:8080:8080 "$image"
+          trap 'docker logs searxng-search-test; docker rm -f searxng-search-test' EXIT
+          python3 tests/smoke_search.py
+
+      - name: 发布通过验证的镜像
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while IFS= read -r tag; do
+            [ -z "$tag" ] || docker push "$tag"
+          done <<< "$IMAGE_TAGS"

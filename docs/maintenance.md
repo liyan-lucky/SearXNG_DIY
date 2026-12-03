@@ -16,7 +16,8 @@ main    主工作分支，CI 默认从此分支构建镜像。
 1. 检出代码
 2. 登录 GHCR
 3. 提取镜像元数据（标签：latest + commit SHA）
-4. 构建并推送镜像到 ghcr.io/liyan-lucky/searxng_diy
+4. 构建候选镜像，在 GitHub 托管机器上验证 JSON API 和站内搜索结果
+5. 验证成功后推送镜像到 ghcr.io/liyan-lucky/searxng_diy
 ```
 
 ## 3. 配置变更
@@ -33,7 +34,7 @@ main    主工作分支，CI 默认从此分支构建镜像。
 
 当 `searxng/searxng` 上游发布安全更新时：
 
-1. 触发 workflow 重新构建（或手动 `workflow_dispatch`）
+1. 更新 Dockerfile 内的官方镜像摘要，再触发构建
 2. 验证新镜像功能正常
 3. 确认下游 workflow（ComicReader_Rules）兼容
 

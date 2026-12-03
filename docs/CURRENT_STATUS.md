@@ -1,6 +1,6 @@
 # 当前仓库状态
 
-更新时间：2026-07-08
+更新时间：2026-12-03
 
 ## 定位
 
@@ -18,19 +18,21 @@ ghcr.io/liyan-lucky/searxng_diy:latest
 |--------|----------|--------|
 | `server.limiter` | `true`（JSON API 返回 403） | `false` |
 | `search.formats` | 仅 `html` | `html` + `json` |
-| 搜索引擎 | 部分禁用 | Google/Bing/DDG/Brave/Qwant/Startpage/Mojeek 全部启用 |
+| 搜索引擎 | 部分禁用 | 通用搜索加百度、咚漫和腾讯动漫公开站内搜索 |
 
 ## 当前构建状态
 
-- 基础镜像：`searxng/searxng:latest`
+- 基础镜像：Dockerfile 固定官方镜像摘要
 - 自定义配置：`settings.yml`
 - CI/CD：推送到 `main` 分支自动构建并推送到 GHCR
-- 最近构建：成功（2026-07-08）
+- 发布门槛：运行候选镜像，验证 JSON 搜索、两个站点的精确书名和聚合结果，再发布镜像
 
 ## 目录职责
 
 - `Dockerfile`：镜像构建文件，基于官方镜像追加配置
 - `settings.yml`：SearXNG 主配置文件
+- `engines/comic_sites.py`：咚漫与腾讯动漫公开作品搜索
+- `tests/smoke_search.py`：容器和公开站点集成验证
 - `.github/workflows/publish.yml`：CI/CD 自动构建和推送
 - `docs/`：文档、状态、规范和维护说明
 

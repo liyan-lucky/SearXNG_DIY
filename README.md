@@ -2,6 +2,8 @@
 
 为 GitHub Actions 工作流定制的 SearXNG 镜像，预配置 limiter 禁用、JSON API 启用、多搜索引擎。
 
+中文漫画搜索会同时查询咚漫和腾讯动漫的公开站内搜索，返回作品详情链接。可以用 `!dongcomic`、`!qqcomic` 单独查询。这些链接表示找到了作品，章节的访问情况由下游另行验证。
+
 ## 仓库名
 
 ```text
